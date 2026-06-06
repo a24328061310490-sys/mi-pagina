@@ -1,0 +1,65 @@
+{
+  "conexion": {
+    "archivo": "conexion.php"
+  },
+  "consulta": {
+    "sql": "SELECT j.nombre AS jugador, j.posicion, j.edad, j.imagen, e.nombre AS equipo, l.nombre AS liga, p.nombre AS pais, g.cantidad AS goles FROM jugador j LEFT JOIN equipo e ON j.id_equipo = e.id_equipo LEFT JOIN liga l ON e.id_liga = l.id_liga LEFT JOIN pais p ON l.id_pais = p.id_pais LEFT JOIN goles g ON j.id_jugador = g.id_jugador ORDER BY j.id_jugador DESC",
+    "tipo": "SELECT",
+    "orden": "DESC",
+    "tabla_principal": "jugador",
+    "joins": [
+      "equipo",
+      "liga",
+      "pais",
+      "goles"
+    ]
+  },
+  "estructura_cards": {
+    "grid": {
+      "tipo": "responsive",
+      "columnas": "auto-fit",
+      "min_width": "260px"
+    },
+    "card": {
+      "elementos": [
+        "imagen",
+        "nombre",
+        "posicion",
+        "equipo",
+        "liga",
+        "pais",
+        "edad",
+        "goles"
+      ],
+      "estilos": {
+        "fondo": "gradiente oscuro",
+        "bordes": "redondeados",
+        "hover": "zoom"
+      }
+    }
+  },
+  "datos": [
+    {
+      "jugador": "string",
+      "posicion": "string",
+      "edad": "number",
+      "imagen": "url",
+      "equipo": "string",
+      "liga": "string",
+      "pais": "string",
+      "goles": "number"
+    }
+  ],
+  "comportamiento": {
+    "si_no_hay_datos": "mostrar mensaje: No hay jugadores registrados",
+    "imagen_default": "https://via.placeholder.com/300x220?text=Jugador",
+    "valores_por_defecto": {
+      "equipo": "Sin equipo",
+      "goles": 0
+    }
+  },
+  "error": {
+    "tipo": "PDOException",
+    "mensaje": "Error en la consulta"
+  }
+}

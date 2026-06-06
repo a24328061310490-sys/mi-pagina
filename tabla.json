@@ -1,0 +1,45 @@
+{
+  "conexion": {
+    "servidor": "localhost",
+    "usuario": "root",
+    "password": "",
+    "base_de_datos": "equipos_de_futbol"
+  },
+  "consulta": {
+    "sql": "SELECT j.nombre AS jugador, e.nombre AS equipo, l.nombre AS liga, p.nombre AS pais, g.cantidad AS goles FROM jugador j JOIN equipo e ON j.id_equipo = e.id_equipo JOIN liga l ON e.id_liga = l.id_liga JOIN pais p ON l.id_pais = p.id_pais JOIN goles g ON j.id_jugador = g.id_jugador",
+    "columnas": [
+      "jugador",
+      "equipo",
+      "liga",
+      "pais",
+      "goles"
+    ]
+  },
+  "estructura_tabla": {
+    "columnas": [
+      "Jugador",
+      "Equipo",
+      "Liga",
+      "País",
+      "Goles"
+    ],
+    "estilos": {
+      "fondo": "#1e293b",
+      "color_texto": "white",
+      "header": "#2563eb",
+      "hover": "#334155"
+    }
+  },
+  "datos": [
+    {
+      "jugador": "string",
+      "equipo": "string",
+      "liga": "string",
+      "pais": "string",
+      "goles": "number"
+    }
+  ],
+  "error": {
+    "mensaje": "Error de conexión"
+  }
+}

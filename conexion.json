@@ -1,0 +1,26 @@
+{
+  "conexion": {
+    "servidor": "localhost",
+    "base_de_datos": "futbol_db",
+    "usuario": "root",
+    "password": ""
+  },
+  "configuracion": {
+    "charset": "utf8",
+    "atributos": [
+      {
+        "nombre": "PDO::ATTR_ERRMODE",
+        "valor": "PDO::ERRMODE_EXCEPTION"
+      },
+      {
+        "nombre": "PDO::ATTR_DEFAULT_FETCH_MODE",
+        "valor": "PDO::FETCH_ASSOC"
+      }
+    ]
+  },
+  "manejo_error": {
+    "tipo": "PDOException",
+    "accion": "detener_ejecucion",
+    "mensaje": "Error de conexión"
+  }
+}

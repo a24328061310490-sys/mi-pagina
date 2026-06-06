@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="peliculas_stilos.css">
+    <title>Document</title>
+</head>
+<body>
+    
+<div class="container">
+<h1>Pagina Peliculas</h1>
+<h3>Iker Kharel Gutierez Arellano </h3>
+</div>
+
+<section id="main" class="movies"></section>
+<script>
+
+// URL API
+const API_URL = 'https://api.themoviedb.org/3/discover/movie?sort_by=popularity.desc&api_key=3fd2be6f0c70a2a598f084ddfb75487c&page=1';
+
+const IMG_PATH = 'https://image.tmdb.org/t/p/w1280';
+
+const SEARCH_API = 'https://api.themoviedb.org/3/search/movie?api_key=3fd2be6f0c70a2a598f084ddfb75487c&query=';
+
+const main = document.querySelector('#main');
+const form = document.querySelector('#form');
+const search = document.querySelector('#search');
+
+getMovie(API_URL);
+
+async function getMovie(url){
+
+    const res = await fetch(url);
+
+    const data = await res.json();
+
+    showMovies(data.results);
+}
+
+// FUNCION PARA MOSTRAR PELICULAS
+function showMovies(movies){
+
+    main.innerHTML = '';
+
+    movies.forEach((movie) => {
+
+        const {
+            title,
+            poster_path,
+            vote_average,
+            overview,
+            release_date
+        } = movie;
+
+        const movieEl = document.createElement('div');
+
+        movieEl.classList.add('movie');
+
+        movieEl.innerHTML = `
+        
+            <img src="${IMG_PATH + poster_path}" alt="${title}">
+
+            <div class="movie-info">
+                <h3>${title}</h3>
+
+                <span class="${getClassByRate(vote_average)}">
+                    ${vote_average}
+                </span>
+            </div>
+
+            <div class="overview">
+                <h3>Overview</h3>
+                ${overview}
+                <h3>Release Date</h3>
+                ${release_date}
+            </div>
+        `;
+
+        main.appendChild(movieEl);
+
+    });
+}
+
+// COLORES SEGUN CALIFICACION
+function getClassByRate(vote){
+
+    if(vote >= 8){
+
+        return 'green';
+
+    } else if(vote >= 5){
+
+        return 'orange';
+
+    } else {
+
+        return 'red';
+    }
+}
+
+// BUSCADOR
+form.addEventListener('submit', (e) => {
+
+    e.preventDefault();
+
+    const searchTerm = search.value;
+
+    if(searchTerm && searchTerm !== ''){
+
+        getMovie(SEARCH_API + searchTerm);
+
+        search.value = '';
+
+    } else {
+
+        window.location.reload();
+    }
+});
+
+</script>
+
+<form id="form">
+
+    <input type="text" id="search" placeholder="The Amazing Spider-MAn.."/>
+    <input type="submit" value="Buscar"
+
+</form>
+
+</body>
+</html>

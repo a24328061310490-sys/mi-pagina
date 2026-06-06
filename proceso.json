@@ -1,0 +1,57 @@
+{
+  "metodo": "POST",
+  "datos_recibidos": {
+    "nombre_jugador": "",
+    "edad": "",
+    "posicion": "",
+    "equipo": "",
+    "liga": "",
+    "pais": "",
+    "goles": ""
+  },
+  "imagen": {
+    "campo": "imagen",
+    "carpeta": "imagenes/",
+    "formato_nombre": "timestamp_nombreOriginal"
+  },
+  "procesos": [
+    {
+      "paso": 1,
+      "accion": "insertar",
+      "tabla": "pais",
+      "campos": ["nombre"]
+    },
+    {
+      "paso": 2,
+      "accion": "insertar",
+      "tabla": "liga",
+      "campos": ["nombre", "id_pais"]
+    },
+    {
+      "paso": 3,
+      "accion": "insertar",
+      "tabla": "equipo",
+      "campos": ["nombre", "id_liga"]
+    },
+    {
+      "paso": 4,
+      "accion": "insertar",
+      "tabla": "jugador",
+      "campos": ["nombre", "edad", "posicion", "id_equipo", "imagen"]
+    },
+    {
+      "paso": 5,
+      "accion": "insertar",
+      "tabla": "goles",
+      "campos": ["cantidad", "id_jugador"]
+    }
+  ],
+  "resultado": {
+    "exito": true,
+    "redireccion": "tarjetas.php"
+  },
+  "error": {
+    "exito": false,
+    "mensaje": "Error en la base de datos"
+  }
+}

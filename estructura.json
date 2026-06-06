@@ -1,0 +1,15 @@
+[
+  {
+    "tabla": "usuarios",
+    "columnas": [
+      {
+        "campo": "id",
+        "tipo": "int",
+        "null": "NO",
+        "key": "PRI",
+        "default": null,
+        "extra": "auto_increment"
+      }
+    ]
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "pagina": {
+    "include": "header.php",
+    "navbar": {
+      "menu": [
+        {
+          "nombre": "Inicio",
+          "link": "index.html",
+          "estilo": {
+            "color": "black",
+            "fuente": "Black Hoops"
+          }
+        },
+        {
+          "nombre": "Insertar",
+          "link": "meterdatos.php"
+        },
+        {
+          "nombre": "Mostrar",
+          "link": "mostrar.php"
+        }
+      ]
+    },
+    "contenido": {
+      "titulo": "Insertar Datos de Jugador",
+      "formulario": {
+        "action": "proceso.php",
+        "method": "POST",
+        "enctype": "multipart/form-data",
+        "campos": [
+          {
+            "label": "Nombre del jugador",
+            "name": "nombre_jugador",
+            "tipo": "text",
+            "required": true
+          },
+          {
+            "label": "Edad",
+            "name": "edad",
+            "tipo": "number",
+            "required": true
+          },
+          {
+            "label": "Posición",
+            "name": "posicion",
+            "tipo": "text",
+            "required": true
+          },
+          {
+            "label": "Equipo",
+            "name": "equipo",
+            "tipo": "text",
+            "required": true
+          },
+          {
+            "label": "Liga",
+            "name": "liga",
+            "tipo": "text",
+            "required": true
+          },
+          {
+            "label": "País",
+            "name": "pais",
+            "tipo": "text",
+            "required": true
+          },
+          {
+            "label": "Goles",
+            "name": "goles",
+            "tipo": "number",
+            "required": true
+          },
+          {
+            "label": "Imagen del jugador",
+            "name": "imagen",
+            "tipo": "file",
+            "accept": "image/*",
+            "required": true
+          }
+        ],
+        "boton": {
+          "texto": "Guardar",
+          "tipo": "submit",
+          "clase": "btn btn-primary"
+        }
+      }
+    }
+  }
+}

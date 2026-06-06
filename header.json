@@ -1,0 +1,47 @@
+{
+  "pagina": {
+    "idioma": "es",
+    "titulo": "iker kharel gutierrez arellano",
+    "meta": {
+      "charset": "UTF-8",
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    "recursos": {
+      "fuentes": [
+        {
+          "tipo": "google_fonts",
+          "familia": "Poppins",
+          "pesos": [300, 400, 600]
+        }
+      ],
+      "css": [
+        "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css",
+        "kike_style.css"
+      ],
+      "js": [
+        "https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js",
+        "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"
+      ]
+    },
+    "navbar": {
+      "marca": {
+        "texto": "Mi Sistema",
+        "link": "index.html"
+      },
+      "menu": [
+        {
+          "nombre": "Inicio",
+          "link": "index.html"
+        },
+        {
+          "nombre": "Insertar",
+          "link": "meterdatos.php"
+        },
+        {
+          "nombre": "Mostrar",
+          "link": "mostrar.php"
+        }
+      ]
+    }
+  }
+}
